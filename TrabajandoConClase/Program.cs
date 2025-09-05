@@ -36,24 +36,23 @@
         public void CambiarEstado(string nuevoEstado)
         {
 
+
             if (nuevoEstado == "Pendiente" || nuevoEstado == "Realizado" || nuevoEstado == "Cancelado")
             {
                 this.estado = nuevoEstado;
             }
 
+
         }
 
-        public void VerDireccionCliente()
+        public string VerDireccionCliente()
         {
-            Console.WriteLine($"La direccion del cliente es: {cliente.direccion}");
+            return cliente.direccion;
         }
 
-        public void VerDatosCliente()
+        public Cliente VerDatosCliente()
         {
-            Console.WriteLine($"Nombre:{cliente.nombre}");
-            Console.WriteLine($"Direccion:{cliente.direccion}");
-            Console.WriteLine($"Telefono:{cliente.telefono}");
-            Console.WriteLine($"Referencia a direccion:{cliente.DatosReferenciaDireccion}");
+            return cliente;
         }
 
 
@@ -79,7 +78,7 @@
             precioPorPedido = 1000;
         }
 
-        public void ContarPedidos()
+        public int ContarPedidos()
         {
             int cantPedidos = 0;
 
@@ -90,10 +89,10 @@
 
             }
 
-            Console.WriteLine($"Cantidad de pedidos {cantPedidos}");
+            return cantPedidos;
         }
 
-        public void JornalAcobrar()
+        public double JornalAcobrar()
         {
             int cantidadPedidosRealizados = 0;
             foreach (var pedidos in listaDePedidos)
@@ -106,7 +105,7 @@
 
             double total;
             total = cantidadPedidosRealizados * precioPorPedido;
-            Console.WriteLine($"El total a cobrar: {total}");
+            return total;
 
         }
     }
